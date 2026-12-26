@@ -4,11 +4,11 @@ import { frame } from './src/frame/plugin.ts'
 export default defineConfig({
   plugins: [
     frame({
-      name: 'The Architect of Reality',
+      name: 'Perihelion',
       shortName: 'Axiom',
-      description: 'Rewrite the laws of a five-by-five world.',
-      bar: '#193763',
-      paper: '#f1f3fb',
+      description: 'The pilot with less elapsed time always moves next. A single burn may give away three moves.',
+      bar: '#315b7d',
+      paper: '#faf9f5',
     }),
   ],
 })
