@@ -12,14 +12,21 @@ import {
 import { box, small, cap, option, between, table } from './ui.ts'
 
 const cellName = (i: number) => 'ABCDE'[i % 5]! + (Math.floor(i / 5) + 1)
-const arrows = ['↑', '→', '↓', '←']
+const arrows = [0, 90, 180, 270].map(
+  (rotation) =>
+    '<svg class="arrow" style="transform:rotate(' +
+    rotation +
+    'deg)" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+)
 function controls(s: State, target?: number) {
   return box(
     moves
       .map((m, a) =>
         option(
           a,
-          (a < 4 ? '<b aria-hidden="true">' + arrows[a] + '</b>' : '') + m,
+          a < 4
+            ? '<b aria-hidden="true">' + arrows[a] + '</b>' + m
+            : '<b>Rewrite</b>' + (s.drift ? 'Fall' : 'Drift'),
           target,
           !legal(s).includes(a),
           'move',
@@ -62,13 +69,15 @@ function world(s: State) {
       '</div>'
     )
   })
-  return box(tiles.join(''), 'map')
+  return box(tiles.join(''), s.drift ? 'map drift' : 'map fall')
 }
 export function board(s: State, target?: number) {
   return (
     box(
-      between('<h3>' + law(s) + '</h3>', cap(aligned(s) + ' / ' + s.stars.length + ' aligned')) +
-        small((s.drift ? 'One square per pull.' : 'Slide as far as possible.') + ' Rewrite switches laws.'),
+      between(
+        '<h3>' + law(s) + (s.drift ? ' · One step' : ' · Full slide') + '</h3>',
+        cap(aligned(s) + ' / ' + s.stars.length + ' aligned'),
+      ) + small('Rewrite to ' + (s.drift ? 'Fall' : 'Drift') + ' costs 1 move.'),
       'callout',
     ) +
     world(s) +
@@ -127,7 +136,19 @@ export function history(c: Scenario, path: Action[]) {
 
 // Stars cannot pass one another. Match each by rank in its lane.
 export function animateMove(from: State, to: State, a: Action) {
-  if (a === 4 || to.status !== 'live') return
+  if (to.status !== 'live') return
+  if (a === 4) {
+    document
+      .querySelector('main .map')
+      ?.animate(
+        [
+          { boxShadow: '0 0 0 4px #d0a550, inset 0 0 45px #fcf6cd80' },
+          { boxShadow: '0 0 0 0 transparent, inset 0 0 0 transparent' },
+        ],
+        { duration: 420, easing: 'ease-out' },
+      )
+    return
+  }
   const lane = (i: number) => (a % 2 === 0 ? i % 5 : Math.floor(i / 5))
   const tiles = document.querySelectorAll('.map .tile')
   to.stars.forEach((end) => {

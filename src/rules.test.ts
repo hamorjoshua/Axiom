@@ -16,7 +16,7 @@ test('a rewrite spends one move, and a winning move can land on turn ten', () =>
   assert.equal(apply({ ...s, t: 10 }, 3).status, 'won')
   assert.equal(apply({ ...s, t: 10 }, 4).status, 'lost')
 })
-test('breadth-first search verifies par on all 24 worlds', () => {
+test('breadth-first search verifies par on all 36 worlds', () => {
   for (const c of cases) {
     let layer = [initial(c)]
     const seen = new Set<string>()

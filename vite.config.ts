@@ -7,8 +7,8 @@ export default defineConfig({
       name: 'The Architect of Reality',
       shortName: 'Axiom',
       description: 'Rewrite the laws of a five-by-five world.',
-      bar: '#315b7d',
-      paper: '#faf9f5',
+      bar: '#193763',
+      paper: '#f1f3fb',
     }),
   ],
 })
