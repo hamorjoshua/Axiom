@@ -1,0 +1,81 @@
+.map {
+  width: min(98%, 354px, 56cqh);
+  min-width: 0;
+  border: 2px solid #9a7333;
+  background: radial-gradient(ellipse at 75% 13%, #2d4670, #0a1934 93%);
+  border-radius: 10px;
+  box-shadow:
+    0 5px 10px #15264429,
+    inset 0 0 0 2px #111e36;
+}
+.drift {
+  background: radial-gradient(ellipse at 20% 20%, #145662, #102848 86%);
+  border-color: #3d9e98;
+}
+.tile {
+  border: 1px solid #c6e6ff21;
+  border-radius: 4px;
+}
+.map .block {
+  background: linear-gradient(134deg, #8a9ab2 0%, #405777 40%, #2e425f 40%);
+  box-shadow:
+    inset 0 -5px #122a47,
+    inset 0 2px #93a7c1;
+}
+.orbit:before {
+  box-shadow:
+    0 0 9px #ffc86066,
+    inset 0 0 6px #f9b53f44;
+}
+.directions .move:last-child {
+  background: var(--bar);
+  color: var(--light);
+}
+.directions .move:last-child b {
+  font-size: 13px;
+  color: white;
+}
+.directions .move:last-child.cue {
+  outline: 2px solid var(--light);
+  outline-offset: -5px;
+}
+.directions .move:not(:last-child).cue {
+  outline-offset: -3px;
+}
+@container (max-height:640px) {
+  .map {
+    width: min(96%, 52cqh);
+  }
+  .callout h3 {
+    font-size: 18px;
+  }
+}
+@container (max-width:360px) {
+  .callout h3 {
+    font-size: 16px;
+  }
+  .callout .cap {
+    letter-spacing: 0.04em;
+    font-size: 10px;
+  }
+  .directions .move:last-child b {
+    font-size: 11px;
+  }
+}
+@container (max-height:580px) {
+  .map {
+    width: min(96%, 50cqh);
+  }
+  .directions button {
+    min-height: 50px;
+  }
+  .legend {
+    font-size: 12px;
+  }
+}
+
+.arrow {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
